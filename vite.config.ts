@@ -3,9 +3,8 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'node:path';
 
-// Base path is configurable so GitHub Pages (served from /<repo>/) and local dev both work.
-// Set VITE_BASE in your env, or it defaults to "/" for local / project-page root.
-const base = process.env.VITE_BASE ?? '/';
+// For username.github.io repos, base is always '/'
+const base = '/';
 
 export default defineConfig({
   base,

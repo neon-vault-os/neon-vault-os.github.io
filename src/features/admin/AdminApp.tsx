@@ -8,7 +8,6 @@ import { cn, timeAgo } from '@/lib/utils';
 
 export default function AdminApp({ windowId }: { windowId: string }) {
   const user = useAuthStore((s) => s.user);
-  const users = useAuthStore((s) => s.users);
   const projects = useProjectsStore((s) => s.projects);
   const notes = useNotesStore((s) => s.notes);
   const tasks = useTasksStore((s) => s.tasks);
@@ -25,17 +24,15 @@ export default function AdminApp({ windowId }: { windowId: string }) {
     );
   }
 
-  const totalUsers = users.length;
   const demoActive = user?.isDemo ?? false;
 
   return (
-    <AppShell title="Admin Panel" subtitle={`${totalUsers} user${totalUsers === 1 ? '' : 's'} · system overview`}>
+    <AppShell title="Admin Panel" subtitle="System overview & statistics">
       <div className="space-y-4 p-4">
         {/* Stats grid */}
-        <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <StatCard label="Users" value={totalUsers} accent="#00f0ff" />
-          <StatCard label="Projects" value={projects.length} accent="#3dff9e" />
-          <StatCard label="Notes" value={notes.length} accent="#ffb000" />
+        <section className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <StatCard label="Projects" value={projects.length} accent="#00f0ff" />
+          <StatCard label="Notes" value={notes.length} accent="#3dff9e" />
           <StatCard label="Tasks" value={tasks.length} accent="#ff4d6d" />
         </section>
 
@@ -48,42 +45,6 @@ export default function AdminApp({ windowId }: { windowId: string }) {
             </p>
           </div>
         )}
-
-        {/* Users */}
-        <section className="space-y-2">
-          <h3 className="font-display text-sm font-bold uppercase tracking-widest text-white">Users</h3>
-          {users.length === 0 ? (
-            <p className="rounded-lg border border-white/10 bg-white/[0.03] p-4 text-center text-xs text-white/40">
-              No registered users
-            </p>
-          ) : (
-            <div className="space-y-1.5">
-              {users.map((u) => (
-                <article
-                  key={u.id}
-                  className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-3"
-                >
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-accent/40 bg-base-800 font-display text-accent">
-                    {u.displayName[0]?.toUpperCase() ?? '?'}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold text-white/90">{u.displayName}</p>
-                    <p className="truncate text-xs text-white/50">{u.email}</p>
-                  </div>
-                  <span
-                    className={cn(
-                      'chip shrink-0',
-                      u.role === 'admin' ? 'border-accent/40 text-accent' : 'border-white/10 text-white/50'
-                    )}
-                  >
-                    {u.role}
-                  </span>
-                  {u.isDemo && <span className="chip border-amber-400/40 text-amber-300 shrink-0">DEMO</span>}
-                </article>
-              ))}
-            </div>
-          )}
-        </section>
 
         {/* Recent projects */}
         <section className="space-y-2">
